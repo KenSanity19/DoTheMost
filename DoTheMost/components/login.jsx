@@ -14,12 +14,16 @@ const LoginScreen = ({ navigation }) => {
       return;
     }
 
-    Alert.alert("Success", "Login successful!");
-    console.log("Email:", email);
-    console.log("Password:", password);
+    // Check if credentials match
+    if (email === "user" && password === "12345") {
+      console.log("Email:", email);
+      console.log("Password:", password);
 
-    // Navigate to another screen if necessary
-    navigation.navigate("HomePage");
+      // Navigate to HomePage
+      navigation.navigate("HomePage");
+    } else {
+      Alert.alert("Error", "Invalid email or password.");
+    }
   };
 
   return (
@@ -29,6 +33,7 @@ const LoginScreen = ({ navigation }) => {
         style={loginStyles.titleImage}
         resizeMode="contain"
       />
+      {/* Email Input Field with Icon */}
       <TextInput
         label="Email"
         mode="outlined"
@@ -37,7 +42,9 @@ const LoginScreen = ({ navigation }) => {
         style={loginStyles.input}
         keyboardType="email-address"
         autoCapitalize="none"
+        left={<TextInput.Icon icon="email" />}
       />
+      {/* Password Input Field with Icon */}
       <TextInput
         label="Password"
         mode="outlined"
@@ -45,7 +52,17 @@ const LoginScreen = ({ navigation }) => {
         onChangeText={setPassword}
         style={loginStyles.input}
         secureTextEntry
+        left={<TextInput.Icon icon="lock" />}
+        right={
+          <TextInput.Icon
+            icon="eye"
+            onPress={() => {
+              Alert.alert("Info", "Password visibility toggle can be added.");
+            }}
+          />
+        }
       />
+      {/* Login Button */}
       <Button
         mode="contained"
         onPress={handleLogin}
@@ -54,7 +71,7 @@ const LoginScreen = ({ navigation }) => {
       >
         Login
       </Button>
-
+      {/* Register Link */}
       <Button
         onPress={() => navigation.navigate("Registration")}
         style={loginStyles.link}

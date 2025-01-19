@@ -50,6 +50,7 @@ const RegistrationScreen = ({ navigation }) => {
           value={name}
           onChangeText={setName}
           style={regStyles.input}
+          left={<TextInput.Icon icon="account" />}
         />
         <TextInput
           label="Email"
@@ -59,6 +60,7 @@ const RegistrationScreen = ({ navigation }) => {
           style={regStyles.input}
           keyboardType="email-address"
           autoCapitalize="none"
+          left={<TextInput.Icon icon="email" />}
         />
         <View style={regStyles.rowContainer}>
           <TextInput
@@ -68,6 +70,7 @@ const RegistrationScreen = ({ navigation }) => {
             onChangeText={setAge}
             style={[regStyles.input, regStyles.rowInput]}
             keyboardType="numeric"
+            left={<TextInput.Icon icon="calendar" />}
           />
           <TextInput
             label="Gender"
@@ -75,6 +78,7 @@ const RegistrationScreen = ({ navigation }) => {
             value={gender}
             onChangeText={setGender}
             style={[regStyles.input, regStyles.rowInput]}
+            left={<TextInput.Icon icon="gender-male-female" />}
           />
         </View>
         <TextInput
@@ -84,6 +88,7 @@ const RegistrationScreen = ({ navigation }) => {
           onChangeText={setPassword}
           style={regStyles.input}
           secureTextEntry
+          left={<TextInput.Icon icon="lock" />}
         />
         <TextInput
           label="Confirm Password"
@@ -92,6 +97,8 @@ const RegistrationScreen = ({ navigation }) => {
           onChangeText={setConfirmPassword}
           style={regStyles.input}
           secureTextEntry
+          left={<TextInput.Icon icon="lock" />}
+          right={<TextInput.Icon icon="eye" />}
         />
         <Button
           mode="contained"
