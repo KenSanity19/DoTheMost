@@ -9,8 +9,9 @@ import {
   Alert,
 } from "react-native";
 import Icon from "react-native-vector-icons/Ionicons";
-import homepageStyles from "../styles/homepageStyle";
+import homepageStyles from "../styles/homePageStyle";
 
+/* Product Lists*/
 const products = [
   {
     id: "1",
