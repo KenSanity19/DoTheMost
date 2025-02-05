@@ -1,5 +1,13 @@
-import React from "react";
-import { View, Text, FlatList, Image, TouchableOpacity } from "react-native";
+import React, { useRef } from "react";
+import {
+  View,
+  Text,
+  FlatList,
+  Image,
+  TouchableOpacity,
+  DrawerLayoutAndroid,
+  Alert,
+} from "react-native";
 import Icon from "react-native-vector-icons/Ionicons";
 import homepageStyles from "../styles/homepageStyle";
 
@@ -31,6 +39,29 @@ const products = [
 ];
 
 const HomePageScreen = ({ navigation }) => {
+  const drawerRef = useRef(null);
+
+  const openDrawer = () => {
+    drawerRef.current.openDrawer();
+  };
+
+  const handleLogout = () => {
+    Alert.alert(
+      "Log Out",
+      "Are you sure you want to log out?",
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Log Out",
+          onPress: () => {
+            navigation.replace("Login");
+          },
+        },
+      ],
+      { cancelable: true }
+    );
+  };
+
   const renderProduct = ({ item }) => (
     <TouchableOpacity
       style={homepageStyles.productCard}
@@ -42,44 +73,94 @@ const HomePageScreen = ({ navigation }) => {
     </TouchableOpacity>
   );
 
-  return (
-    <View style={homepageStyles.container}>
-      {/* Header */}
+  const navigationView = (
+    <View style={homepageStyles.drawerContainer}>
+      <TouchableOpacity
+        style={homepageStyles.drawerItem}
+        onPress={() => alert("Home clicked")}
+      >
+        <Icon name="home-outline" size={20} color="#333" />
+        <Text style={homepageStyles.drawerText}>Home</Text>
+      </TouchableOpacity>
+      <TouchableOpacity
+        style={homepageStyles.drawerItem}
+        onPress={() => alert("Profile clicked")}
+      >
+        <Icon name="person-outline" size={20} color="#333" />
+        <Text style={homepageStyles.drawerText}>Profile</Text>
+      </TouchableOpacity>
+      <TouchableOpacity
+        style={homepageStyles.drawerItem}
+        onPress={() => alert("Settings clicked")}
+      >
+        <Icon name="settings-outline" size={20} color="#333" />
+        <Text style={homepageStyles.drawerText}>Settings</Text>
+      </TouchableOpacity>
 
-      <View style={homepageStyles.header}>
-        {/* Logo */}
+      {/* Log Out Button */}
+      <TouchableOpacity
+        style={homepageStyles.logoutButton}
+        onPress={handleLogout}
+      >
+        <Icon name="log-out-outline" size={20} color="red" />
+        <Text style={homepageStyles.logoutText}>Log Out</Text>
+      </TouchableOpacity>
+    </View>
+  );
+
+  return (
+    <DrawerLayoutAndroid
+      ref={drawerRef}
+      drawerWidth={250}
+      drawerPosition="left"
+      renderNavigationView={() => navigationView}
+    >
+      <View style={homepageStyles.container}>
+        {/* Header */}
+        <View style={homepageStyles.header}>
+          {/* Navigation Icon */}
+          <TouchableOpacity
+            onPress={openDrawer}
+            style={homepageStyles.menuIcon}
+          >
+            <Icon name="menu" size={50} color="#333" />
+          </TouchableOpacity>
+
+          {/* Logo */}
+          <Image
+            source={require("../assets/images/logo1.png")}
+            style={homepageStyles.titleImage}
+            resizeMode="contain"
+          />
+        </View>
+
+        {/* Product Grid */}
+        <FlatList
+          data={products}
+          renderItem={renderProduct}
+          keyExtractor={(item) => item.id}
+          numColumns={2}
+          contentContainerStyle={homepageStyles.productGrid}
+          showsVerticalScrollIndicator={false}
+        />
+
+        {/* Arrows */}
+        <View style={homepageStyles.arrowContainer}>
+          <TouchableOpacity style={homepageStyles.arrowButton}>
+            <Icon name="chevron-back" size={24} color="#333" />
+          </TouchableOpacity>
+          <TouchableOpacity style={homepageStyles.arrowButton}>
+            <Icon name="chevron-forward" size={24} color="#333" />
+          </TouchableOpacity>
+        </View>
+
         <Image
-          source={require("../assets/images/logo1.png")}
-          style={homepageStyles.titleImage}
+          source={require("../assets/images/topBackground.png")}
+          style={homepageStyles.topImage}
           resizeMode="contain"
         />
       </View>
-
-      {/* Product Grid */}
-      <FlatList
-        data={products}
-        renderItem={renderProduct}
-        keyExtractor={(item) => item.id}
-        numColumns={2}
-        contentContainerStyle={homepageStyles.productGrid}
-        showsVerticalScrollIndicator={false}
-      />
-
-      {/* Arrows */}
-      <View style={homepageStyles.arrowContainer}>
-        <TouchableOpacity style={homepageStyles.arrowButton}>
-          <Icon name="chevron-back" size={24} color="#333" />
-        </TouchableOpacity>
-        <TouchableOpacity style={homepageStyles.arrowButton}>
-          <Icon name="chevron-forward" size={24} color="#333" />
-        </TouchableOpacity>
-      </View>
-      <Image
-        source={require("../assets/images/topBackground.png")}
-        style={homepageStyles.topImage}
-        resizeMode="contain"
-      />
-    </View>
+    </DrawerLayoutAndroid>
   );
 };
 

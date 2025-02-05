@@ -6,21 +6,18 @@ import loginStyles from "../styles/loginStyles";
 const LoginScreen = ({ navigation }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [secureText, setSecureText] = useState(true); // Track password visibility
 
   const handleLogin = () => {
-    // Validate input fields
     if (!email || !password) {
       Alert.alert("Error", "Please fill out all fields.");
       return;
     }
 
-    // Check if credentials match
     if (email === "user" && password === "12345") {
       console.log("Email:", email);
       console.log("Password:", password);
-
-      // Navigate to HomePage
-      navigation.navigate("HomePage");
+      navigation.navigate("HomePage"); // Navigate to HomePage
     } else {
       Alert.alert("Error", "Invalid email or password.");
     }
@@ -33,6 +30,7 @@ const LoginScreen = ({ navigation }) => {
         style={loginStyles.titleImage}
         resizeMode="contain"
       />
+
       {/* Email Input Field with Icon */}
       <TextInput
         label="Email"
@@ -44,24 +42,24 @@ const LoginScreen = ({ navigation }) => {
         autoCapitalize="none"
         left={<TextInput.Icon icon="email" />}
       />
-      {/* Password Input Field with Icon */}
+
+      {/* Password Input Field with Toggle Visibility Icon */}
       <TextInput
         label="Password"
         mode="outlined"
         value={password}
         onChangeText={setPassword}
         style={loginStyles.input}
-        secureTextEntry
+        secureTextEntry={secureText} // Toggle visibility
         left={<TextInput.Icon icon="lock" />}
         right={
           <TextInput.Icon
-            icon="eye"
-            onPress={() => {
-              Alert.alert("Info", "Password visibility toggle can be added.");
-            }}
+            icon={secureText ? "eye-off" : "eye"} // Change icon dynamically
+            onPress={() => setSecureText(!secureText)} // Toggle visibility
           />
         }
       />
+
       {/* Login Button */}
       <Button
         mode="contained"
@@ -71,6 +69,7 @@ const LoginScreen = ({ navigation }) => {
       >
         Login
       </Button>
+
       {/* Register Link */}
       <Button
         onPress={() => navigation.navigate("Registration")}

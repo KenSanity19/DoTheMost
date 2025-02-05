@@ -79,6 +79,50 @@ const homepageStyles = StyleSheet.create({
     height: 100,
     alignSelf: "center",
   },
+  drawerContainer: {
+    flex: 1,
+    backgroundColor: "#fff",
+    padding: 20,
+  },
+
+  drawerTitle: {
+    fontSize: 22,
+    fontWeight: "bold",
+    marginBottom: 20,
+  },
+
+  drawerItem: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 15,
+  },
+
+  drawerText: {
+    fontSize: 18,
+    marginLeft: 10,
+  },
+
+  menuIcon: {
+    position: "absolute",
+    left: 10,
+    top: 10,
+    zIndex: 1,
+  },
+  logoutButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 15,
+    borderTopWidth: 1,
+    borderTopColor: "#ccc",
+    marginTop: 20,
+  },
+
+  logoutText: {
+    fontSize: 18,
+    color: "red",
+    marginLeft: 10,
+    fontWeight: "bold",
+  },
 });
 
 export default homepageStyles;
