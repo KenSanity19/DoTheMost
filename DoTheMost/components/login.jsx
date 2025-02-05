@@ -6,7 +6,7 @@ import loginStyles from "../styles/loginStyles";
 const LoginScreen = ({ navigation }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [secureText, setSecureText] = useState(true); // Track password visibility
+  const [secureText, setSecureText] = useState(true);
 
   const handleLogin = () => {
     if (!email || !password) {
@@ -17,7 +17,7 @@ const LoginScreen = ({ navigation }) => {
     if (email === "user" && password === "12345") {
       console.log("Email:", email);
       console.log("Password:", password);
-      navigation.navigate("HomePage"); // Navigate to HomePage
+      navigation.navigate("HomePage");
     } else {
       Alert.alert("Error", "Invalid email or password.");
     }
@@ -50,12 +50,12 @@ const LoginScreen = ({ navigation }) => {
         value={password}
         onChangeText={setPassword}
         style={loginStyles.input}
-        secureTextEntry={secureText} // Toggle visibility
+        secureTextEntry={secureText}
         left={<TextInput.Icon icon="lock" />}
         right={
           <TextInput.Icon
-            icon={secureText ? "eye-off" : "eye"} // Change icon dynamically
-            onPress={() => setSecureText(!secureText)} // Toggle visibility
+            icon={secureText ? "eye-off" : "eye"}
+            onPress={() => setSecureText(!secureText)}
           />
         }
       />
